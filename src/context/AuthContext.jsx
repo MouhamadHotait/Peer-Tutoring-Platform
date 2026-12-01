@@ -1,7 +1,5 @@
 import { createContext, useContext, useState } from 'react'
 import { apiRequest } from '../api/client'
-import { users as mockUsers } from '../data/mockData' // TEMPORARY, see getUserById below
-
 const AuthContext = createContext(null)
 
 // On page load, restore the logged-in user saved in the browser (if any)
@@ -59,11 +57,9 @@ export function AuthProvider({ children }) {
     setCurrentUser(user)
   }
 
-  // TEMPORARY: keeps Phase 1 pages working until each owner switches to the API.
-  // Delete this (and the mockUsers import) once no page uses getUserById.
-  const getUserById = (id) => mockUsers.find((u) => u.id === Number(id))
 
-  const value = { currentUser, login, register, logout, updateCurrentUser, getUserById }
+
+  const value = { currentUser, login, register, logout, updateCurrentUser }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
